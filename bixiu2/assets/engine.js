@@ -160,7 +160,7 @@ function speaker(dlg,who,face,text,{next:nx,nextLabel="继续",noNext=false,extr
   const av=h("img",{class:"av",src:IMG[FACE[who][face]||Object.values(FACE[who])[0]],alt:NAME[who]});
   const tx=h("div",{class:"tx"},h("div",{class:"nm"},NAME[who]),h("p",{},...boldParts(text)));
   const k=auKey(text);const btns=h("div",{class:"dbtn"},...extra);if(au&&AUD[k])btns.prepend(h("button",{class:"ghost",title:"再听一遍",onclick:()=>playAu(k)},"↻ 再听"));
-  if(!noNext&&nx)btns.append(h("button",{class:"go",onclick:nx},nextLabel+" ▸"));
+  if(!noNext&&nx)btns.append(h("button",{class:"go",onclick:nx},String(nextLabel).replace(/\s*▸\s*$/,"")+" ▸"));
   dlg.append(av,tx,btns);if(window.__onSpeak)window.__onSpeak(who,face);if(au&&AUD[k])setTimeout(()=>playAu(k),250)}
 function task(stage,txt,sub){const t=h("div",{class:"task"},h("b",{},txt),sub?h("small",{},sub):null);stage.append(t);return t}
 function next(){stopAu();S.pos++;save();render()}
@@ -186,7 +186,7 @@ function render(){stopAu();if(gameStop){gameStop();gameStop=null}
   const c=it.cam||b.cam;if(c)applyCam(c);else if(fresh||!["ask","fix","read","write","pair","recite","test","testcheck","info","end"].includes(b.t))applyCam(curCam(),fresh?0:1.6);
   cardStart=Date.now();if(b.t==="testcheck")return vTestCheck(it);
   const {stage,dlg}=frame();
-  const V={sort:vSort,say:vSay,read:vRead,ask:vAsk,fix:vAsk,pair:vPair,order:vOrder,write:vWrite,recite:vRecite,end:vEnd,info:vInfo,hot:vHot,punct:vPunct,map6:vMap6,chop:vChop,cover:vCover,route:vRoute,canal:vCanal,walk:vWalk,find:vFind,zoom:vZoom,scratch:vScratch,slider:vSlider,tour:vTour,cloze:vCloze,dictate:vDictate,fulltext:vFull,case:vCase,ifswitch:vIf,mirror:vMirror,take:vTake,spend:vSpend,balance:vBalance,anger:vAnger,fires:vFires,burn:vBurn,halfrelay:vHalfRelay,carts:vCarts,thunder:vThunder,wait:vWait,flip:vFlip,cut:vCut,outline:vOutline,compose:vCompose,check:vCheck,task:vTask,pick:vPick,reveal:vReveal,score:vScore,lead:vLead,film:vFilm};
+  const V={sort:vSort,say:vSay,read:vRead,ask:vAsk,fix:vAsk,pair:vPair,order:vOrder,write:vWrite,recite:vRecite,end:vEnd,info:vInfo,hot:vHot,punct:vPunct,map6:vMap6,chop:vChop,cover:vCover,route:vRoute,canal:vCanal,walk:vWalk,find:vFind,zoom:vZoom,scratch:vScratch,slider:vSlider,tour:vTour,cloze:vCloze,dictate:vDictate,fulltext:vFull,case:vCase,ifswitch:vIf,mirror:vMirror,take:vTake,spend:vSpend,balance:vBalance,anger:vAnger,fires:vFires,burn:vBurn,halfrelay:vHalfRelay,carts:vCarts,thunder:vThunder,wait:vWait,flip:vFlip,cut:vCut,outline:vOutline,compose:vCompose,check:vCheck,task:vTask,pick:vPick,reveal:vReveal,score:vScore,lead:vLead,film:vFilm,guess:vGuess,vote:vVote,curve:vCurve,fade:vFade,chk:vChk};
   V[b.t](stage,dlg,b,it);setTimeout(()=>dlg.querySelector("button.go:not([disabled])")?.focus({preventScroll:true}),60)}
 function vSay(stage,dlg,b){if(b.ov)addOv(b.ov);if(b.fx==="spin"){SC.el.classList.add("spin");stage.append(h("div",{class:"spincmp"},h("i"),h("span",{},"东？西？")));SFX.whoosh()}speaker(dlg,b.who,b.face,b.text,{next})}
 function vInfo(stage,dlg,b){stage.append(h("div",{class:"card"+(b.big?" tk infobig":"")},b.eyebrow?h("div",{class:"eyebrow"},b.eyebrow):null,h("h2",{},b.title),...(b.paras||[]).map(p=>h("p",{},p))));speaker(dlg,b.who||"du",b.face||"jj",b.say||"准备好了就继续。",{next,au:!!b.voiced})}
@@ -864,6 +864,46 @@ function vFilm(stage,dlg,b){const base="assets/film/";
   const pv=b.poster&&IMG[b.poster]?h("div",{class:"flmpv",onclick:open},h("img",{src:IMG[b.poster],alt:""}),h("b",{},"▶")):null;
   stage.append(tkCard("film",{},[h("div",{class:"eyebrow"},b.eyebrow||"讲解动画"),h("h2",{},b.title),pv,h("p",{class:"tkl"},b.note||("约 "+b.mins+" 分钟 · 苏轼讲 · 看完有抢答"))]));
   speaker(dlg,b.who||"du",b.face||"jj",b.say||"请看我准备的一段动画。",{next:open,nextLabel:"▶ 播放动画"})}
+
+/* ---------- 课堂 v3：猜词、投票、心情线、渐隐背诵、目标清单 ---------- */
+function markWords(t,ws,cls){let o=t;(ws||[]).forEach(w=>{o=o.split(w).join("\u0001"+w+"\u0002")});return o.replace(/\u0001/g,'<u class="'+cls+'">').replace(/\u0002/g,"</u>")}
+function vGuess(stage,dlg,b){const own={};(b.groups||[]).forEach((g,gi)=>g.lines.forEach(i=>own[i]=gi));
+  const box=h("div",{class:"gsbox"});P1.forEach((t,i)=>{const gi=own[i];const g=gi!=null?b.groups[gi]:null;const p=h("p",{class:"gsl"+(gi!=null?" g"+gi:"")});p.innerHTML=(g?markWords(t,g.words,"gw"):t);if(g&&g.lines[0]===i)p.prepend(h("span",{class:"gstag"},GRP?GRP[gi].n:""));box.append(p)});
+  stage.append(tkCard("guess",b,[h("div",{class:"eyebrow"},(b.eyebrow||"先猜一猜")+(b.book?"　·　课本"+b.book:"")),h("h2",{},b.title),h("div",{class:"gstips"},...(b.tips||[]).map(x=>h("span",{},x))),box,b.secs?timerW(b.secs):null]));
+  speaker(dlg,b.who||"du",b.face||"jj",b.say,{next,nextLabel:b.nextLabel||"猜好了 ▸"})}
+function voteGet(id){try{return JSON.parse(localStorage.getItem("afg-vote-"+LX.id+"-"+id)||"null")}catch(e){return null}}
+function votePut(id,v){try{localStorage.setItem("afg-vote-"+LX.id+"-"+id,JSON.stringify(v))}catch(e){}}
+function vVote(stage,dlg,b){let v=voteGet(b.id)||b.opts.map(()=>0);const old=b.compare?voteGet(b.compare):null;const rows=[];
+  const draw=()=>{const mx=Math.max(1,...v,...(old||[]));rows.forEach((r,i)=>{r.n.textContent=v[i];r.bar.style.width=(100*v[i]/mx)+"%";if(r.ob){r.ob.style.width=(100*(old[i]||0)/mx)+"%";r.on.textContent="开场 "+(old[i]||0)}})};
+  const list=h("div",{class:"vtlist"});b.opts.forEach((o,i)=>{const bar=h("i",{class:"vtbar"}),n=h("b",{class:"vtn"},"0");const ob=old?h("i",{class:"vtold"}):null,on=old?h("small",{class:"vton"}):null;
+    const row=h("div",{class:"vtrow"},h("button",{class:"vtopt",title:"点一下加 1 票",onclick:()=>{v[i]++;votePut(b.id,v);draw();try{SFX.ok()}catch(e){}}},o),h("div",{class:"vttrack"},ob,bar),n,h("button",{class:"vtm",title:"减 1 票",onclick:()=>{v[i]=Math.max(0,v[i]-1);votePut(b.id,v);draw()}},"−"),on);rows.push({bar,n,ob,on});list.append(row)});
+  stage.append(tkCard("vote",b,[h("div",{class:"eyebrow"},b.eyebrow||"举手投票"),h("h2",{},b.q),b.hint?h("p",{class:"tkl"},b.hint):null,list,h("p",{class:"vtnote"},"助教老师：同学举手时，点选项加一票；点「−」减一票。"+(old?"浅色的是开场时的投票。":""))]));
+  draw();speaker(dlg,b.who||"du",b.face||"jj",b.say,{next,nextLabel:b.nextLabel||"投完了 ▸"})}
+function vCurve(stage,dlg,b){const W=1000,H=330,n=P1.length,X=i=>40+i*(W-80)/(n-1),Y=l=>H-40-l*(H-90)/3;
+  const pts=b.segs.flatMap(sg=>sg.lines.map(i=>[X(i),Y(sg.level)]));const svgNS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("class","cvsvg");
+  let d="";pts.forEach((p,i)=>{if(!i)d="M"+p[0]+","+p[1];else{const q=pts[i-1],mx=(q[0]+p[0])/2;d+=" C"+mx+","+q[1]+" "+mx+","+p[1]+" "+p[0]+","+p[1]}});
+  const path=document.createElementNS(svgNS,"path");path.setAttribute("d",d);path.setAttribute("class","cvpath");svg.append(path);
+  const labs=b.segs.map((sg,k)=>{const i=sg.lines[Math.floor((sg.lines.length-1)/2)],x=X(i)+(sg.lines.length%2?0:(W-80)/(n-1)/2),y=Y(sg.level);const g=document.createElementNS(svgNS,"g");g.setAttribute("class","cvlab");
+    const c=document.createElementNS(svgNS,"text");c.setAttribute("x",x);c.setAttribute("y",y-22);c.setAttribute("text-anchor","middle");c.textContent=sg.mood;g.append(c);svg.append(g);return g});
+  const dots=pts.map(p=>{const c=document.createElementNS(svgNS,"circle");c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1]);c.setAttribute("r",7);c.setAttribute("class","cvdot");svg.append(c);return c});
+  const ticks=h("div",{class:"cvticks"},...P1.map((t,i)=>h("span",{style:"left:"+(X(i)/W*100)+"%"},t.split(/[，、。]/)[0])));
+  stage.append(tkCard("curve",b,[h("div",{class:"eyebrow"},b.eyebrow||"心情线"),h("h2",{},b.title),h("div",{class:"cvwrap"},svg,ticks)]));
+  const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;let k=0;
+  const show=()=>{const sg=b.segs[k];const last=sg.lines[sg.lines.length-1];const idx=b.segs.slice(0,k+1).reduce((a,s)=>a+s.lines.length,0)-1;
+    let len=0;try{const tmp=document.createElementNS(svgNS,"path");tmp.setAttribute("d",d.split(" C").slice(0,idx+1).join(" C"));len=tmp.getTotalLength()}catch(e){len=L*(idx+1)/pts.length}
+    path.style.strokeDashoffset=L-len;dots.forEach((c,j)=>c.classList.toggle("on",j<=idx));labs.forEach((g,j)=>g.classList.toggle("on",j<=k));
+    k++;speaker(dlg,sg.who||b.who||"du",sg.face||"jj",sg.say,{next:k<b.segs.length?show:next,nextLabel:k<b.segs.length?"下一段 ▸":"继续 ▸"})};
+  if(b.say)speaker(dlg,b.who||"du",b.face||"jj",b.say,{next:show,nextLabel:"画出来 ▸"});else show()}
+function vFade(stage,dlg,b){const R=b.rounds||4;let r=0;const spans=[];
+  const box=h("div",{class:"fdbox"});b.lines.forEach(i=>{const p=h("p",{class:"fdl"});[...P1[i]].forEach((ch,j)=>{const sp=h("span",{},ch);if(!/[，。、！？：；]/.test(ch)){sp._o=((i*131+j*977)%997)/997;spans.push(sp);sp.onclick=()=>sp.classList.toggle("peek")}else sp.className="pu";p.append(sp)});box.append(p)});
+  const lab=h("span",{class:"fdr"}),less=h("button",{class:"btn",onclick:()=>set(r-1)},"◂ 少藏一些"),more=h("button",{class:"btn primary",onclick:()=>set(r+1)},"再藏一些 ▸");
+  const set=k=>{r=Math.max(0,Math.min(R,k));spans.forEach(sp=>{sp.classList.toggle("hid",sp._o<r/R);sp.classList.remove("peek")});lab.textContent=r===0?"全部显示":r===R?"全部藏起来了":"藏起 "+Math.round(100*r/R)+"%";less.disabled=r===0;more.disabled=r===R};
+  stage.append(h("div",{class:"card tk tk-fade"},h("div",{class:"eyebrow"},b.eyebrow||"渐隐背诵"),h("h2",{},b.title),box,h("div",{class:"row ldctl"},less,more,lab,h("small",{class:"muted"},"背不出时，点一下空格看提示"))));
+  set(0);speaker(dlg,b.who||"du",b.face||"jj",b.say,{next,nextLabel:b.nextLabel||"背出来了 ▸"})}
+function vChk(stage,dlg,b){const items=b.items.map(t=>{const it=h("button",{class:"ckitem",onclick:()=>{it.classList.toggle("on");try{SFX.ok()}catch(e){}}},h("i",{},"✓"),h("span",{},t));return it});
+  stage.append(tkCard("chk",b,[h("div",{class:"eyebrow"},b.eyebrow||"我会了吗"),h("h2",{},b.title),h("div",{class:"cklist"},...items),b.note?h("p",{class:"tkl"},b.note):null]));
+  speaker(dlg,b.who||"du",b.face||"kx",b.say,{next,nextLabel:b.nextLabel||"继续 ▸"})}
 function vScore(stage,dlg,b){setTimeout(()=>{const c=stage.querySelector(".card");if(c&&GRP&&!c.querySelector(".rvgo"))c.append(h("button",{class:"btn ghost rvgo",style:"margin-top:14px",onclick:()=>{try{stopAu();bgmStop()}catch(e){}location.hash="r-"+LX.id;location.reload()}},"📖 看本课的课后复习"))},0);const sc=scGet();const mx=Math.max(0,...GRP.map(g=>sc[g.n]||0));
   const clr=h("button",{class:"ghost small",onclick:()=>{if(clr.dataset.ok){scPut({});sbDraw&&sbDraw();render();return}clr.dataset.ok="1";clr.textContent="再点一次，确认清零"}},"三组分数清零");
   stage.append(h("div",{class:"card tk score"},h("div",{class:"eyebrow"},b.eyebrow||"今天的分数"),h("h2",{},b.title||"哪个组领先？"),
