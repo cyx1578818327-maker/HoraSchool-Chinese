@@ -813,7 +813,8 @@ function lectureSides(){const mk=(who,cls,role)=>{const img=h("img",{alt:NAME[wh
   const set=(el,who,face)=>{const st=LX.standing&&LX.standing[who];const f=(st&&(st[face]||Object.values(st)[0]))||FACE[who][face]||Object.values(FACE[who])[0];if(IMG[f])el._img.src=IMG[f]};
   set(a,Lw,"jj");if(b)set(b,Bw,Object.keys(FACE[Bw])[0]);
   window.__onSpeak=(who,face)=>{[a,b].forEach(el=>{if(!el)return;const on=el._who===who;el.classList.toggle("on",on);if(on)set(el,who,face)})};
-  document.body.append(a);if(b)document.body.append(b)}
+  document.body.append(a);if(b)document.body.append(b);
+  if(a.classList.contains("full")){document.body.classList.add("hasfull");const lay=()=>{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;const W=innerWidth/z,H=innerHeight/z;const sw=Math.max(150,Math.min(W*.3,(H-56)*.64,520));document.body.style.setProperty("--sw",Math.round(sw)+"px")};lay();addEventListener("resize",lay)}}
 let sbDraw=null;
 function scoreBoard(){const box=h("div",{class:"sboard",role:"group","aria-label":"小组计分板"});
   sbDraw=()=>{const sc=scGet();box.innerHTML="";box.append(h("span",{class:"sbt"},"计分"));GRP.forEach((g,i)=>{const n=sc[g.n]||0;
@@ -863,7 +864,7 @@ function vFilm(stage,dlg,b){const base="assets/film/";
   const pv=b.poster&&IMG[b.poster]?h("div",{class:"flmpv",onclick:open},h("img",{src:IMG[b.poster],alt:""}),h("b",{},"▶")):null;
   stage.append(tkCard("film",{},[h("div",{class:"eyebrow"},b.eyebrow||"讲解动画"),h("h2",{},b.title),pv,h("p",{class:"tkl"},b.note||("约 "+b.mins+" 分钟 · 苏轼讲 · 看完有抢答"))]));
   speaker(dlg,b.who||"du",b.face||"jj",b.say||"请看我准备的一段动画。",{next:open,nextLabel:"▶ 播放动画"})}
-function vScore(stage,dlg,b){const sc=scGet();const mx=Math.max(0,...GRP.map(g=>sc[g.n]||0));
+function vScore(stage,dlg,b){setTimeout(()=>{const c=stage.querySelector(".card");if(c&&GRP&&!c.querySelector(".rvgo"))c.append(h("button",{class:"btn ghost rvgo",style:"margin-top:14px",onclick:()=>{try{stopAu();bgmStop()}catch(e){}location.hash="r-"+LX.id;location.reload()}},"📖 看本课的课后复习"))},0);const sc=scGet();const mx=Math.max(0,...GRP.map(g=>sc[g.n]||0));
   const clr=h("button",{class:"ghost small",onclick:()=>{if(clr.dataset.ok){scPut({});sbDraw&&sbDraw();render();return}clr.dataset.ok="1";clr.textContent="再点一次，确认清零"}},"三组分数清零");
   stage.append(h("div",{class:"card tk score"},h("div",{class:"eyebrow"},b.eyebrow||"今天的分数"),h("h2",{},b.title||"哪个组领先？"),
     h("div",{class:"scrow"},...GRP.map((g,i)=>h("div",{class:"scg g"+i+((sc[g.n]||0)===mx&&mx>0?" top":""),"data-n":g.n},h("b",{},g.n),h("span",{class:"scv"},String(sc[g.n]||0)),h("small",{},g.m.join("　"))))),
