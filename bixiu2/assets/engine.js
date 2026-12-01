@@ -186,7 +186,7 @@ function render(){stopAu();if(gameStop){gameStop();gameStop=null}
   const c=it.cam||b.cam;if(c)applyCam(c);else if(fresh||!["ask","fix","read","write","pair","recite","test","testcheck","info","end"].includes(b.t))applyCam(curCam(),fresh?0:1.6);
   cardStart=Date.now();if(b.t==="testcheck")return vTestCheck(it);
   const {stage,dlg}=frame();
-  const V={sort:vSort,say:vSay,read:vRead,ask:vAsk,fix:vAsk,pair:vPair,order:vOrder,write:vWrite,recite:vRecite,end:vEnd,info:vInfo,hot:vHot,punct:vPunct,map6:vMap6,chop:vChop,cover:vCover,route:vRoute,canal:vCanal,walk:vWalk,find:vFind,zoom:vZoom,scratch:vScratch,slider:vSlider,tour:vTour,cloze:vCloze,dictate:vDictate,fulltext:vFull,case:vCase,ifswitch:vIf,mirror:vMirror,take:vTake,spend:vSpend,balance:vBalance,anger:vAnger,fires:vFires,burn:vBurn,halfrelay:vHalfRelay,carts:vCarts,thunder:vThunder,wait:vWait,flip:vFlip,cut:vCut,outline:vOutline,compose:vCompose,check:vCheck,task:vTask,pick:vPick,reveal:vReveal,score:vScore,lead:vLead,film:vFilm,guess:vGuess,vote:vVote,curve:vCurve,fade:vFade,chk:vChk};
+  const V={sort:vSort,say:vSay,read:vRead,ask:vAsk,fix:vAsk,pair:vPair,order:vOrder,write:vWrite,recite:vRecite,end:vEnd,info:vInfo,hot:vHot,punct:vPunct,map6:vMap6,chop:vChop,cover:vCover,route:vRoute,canal:vCanal,walk:vWalk,find:vFind,zoom:vZoom,scratch:vScratch,slider:vSlider,tour:vTour,cloze:vCloze,dictate:vDictate,fulltext:vFull,case:vCase,ifswitch:vIf,mirror:vMirror,take:vTake,spend:vSpend,balance:vBalance,anger:vAnger,fires:vFires,burn:vBurn,halfrelay:vHalfRelay,carts:vCarts,thunder:vThunder,wait:vWait,flip:vFlip,cut:vCut,outline:vOutline,compose:vCompose,check:vCheck,task:vTask,pick:vPick,reveal:vReveal,score:vScore,lead:vLead,film:vFilm,guess:vGuess,vote:vVote,curve:vCurve,fade:vFade,chk:vChk,qz:vQz};
   V[b.t](stage,dlg,b,it);setTimeout(()=>dlg.querySelector("button.go:not([disabled])")?.focus({preventScroll:true}),60)}
 function vSay(stage,dlg,b){if(b.ov)addOv(b.ov);if(b.fx==="spin"){SC.el.classList.add("spin");stage.append(h("div",{class:"spincmp"},h("i"),h("span",{},"东？西？")));SFX.whoosh()}speaker(dlg,b.who,b.face,b.text,{next})}
 function vInfo(stage,dlg,b){stage.append(h("div",{class:"card"+(b.big?" tk infobig":"")},b.eyebrow?h("div",{class:"eyebrow"},b.eyebrow):null,h("h2",{},b.title),...(b.paras||[]).map(p=>h("p",{},p))));speaker(dlg,b.who||"du",b.face||"jj",b.say||"准备好了就继续。",{next,au:!!b.voiced})}
@@ -812,7 +812,9 @@ function lectureSides(){const mk=(who,cls,role)=>{const img=h("img",{alt:NAME[wh
   const Lw=LX.lecturer||"du",Bw=LX.buddy||"fan";const a=mk(Lw,"sideL",LX.lecturerRole||"主讲"),b=FACE[Bw]?mk(Bw,"sideB",LX.buddyRole||"伴学"):null;[a,b].forEach(el=>{if(el&&LX.standing&&LX.standing[el._who])el.classList.add("full")});
   const set=(el,who,face)=>{const st=LX.standing&&LX.standing[who];const f=(st&&(st[face]||Object.values(st)[0]))||FACE[who][face]||Object.values(FACE[who])[0];if(IMG[f])el._img.src=IMG[f]};
   set(a,Lw,"jj");if(b)set(b,Bw,Object.keys(FACE[Bw])[0]);
-  window.__onSpeak=(who,face)=>{[a,b].forEach(el=>{if(!el)return;const on=el._who===who;el.classList.toggle("on",on);if(on)set(el,who,face)})};
+  const LS=LX.lecturers||[Lw];
+  window.__onSpeak=(who,face)=>{if(LS.includes(who)&&a._who!==who){a._who=who;const nb=a.querySelector(".sidenm b");if(nb)nb.textContent=NAME[who];const ns=a.querySelector(".sidenm small");if(ns&&LX.roles&&LX.roles[who])ns.textContent=LX.roles[who]}
+    [a,b].forEach(el=>{if(!el)return;const on=el._who===who;el.classList.toggle("on",on);if(on)set(el,who,face)})};
   document.body.append(a);if(b)document.body.append(b);
   if(a.classList.contains("full")){document.body.classList.add("hasfull");const lay=()=>{const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;const W=innerWidth/z,H=innerHeight/z;const sw=Math.max(150,Math.min(W*.3,(H-56)*.64,520));document.body.style.setProperty("--sw",Math.round(sw)+"px")};lay();addEventListener("resize",lay)}}
 let sbDraw=null;
@@ -862,7 +864,7 @@ function vFilm(stage,dlg,b){const base="assets/film/";
       if(!FILM.defs[b.src])await new Promise((r,j)=>{const x=document.createElement("script");x.src=base+b.src+".js";x.onload=r;x.onerror=j;document.body.append(x)})}catch(e){alert("动画加载失败，请刷新页面再试。");return}
     const pl=FILM.play(b.src,base+b.src+".mp3",{title:b.title,nextLabel:"看完了，下一步",onNext:()=>{try{bgmStart()}catch(e){}next()},onClose:()=>{}});setTimeout(()=>{const g=document.querySelector(".fbig");g&&g.click()},60)};
   const pv=b.poster&&IMG[b.poster]?h("div",{class:"flmpv",onclick:open},h("img",{src:IMG[b.poster],alt:""}),h("b",{},"▶")):null;
-  stage.append(tkCard("film",{},[h("div",{class:"eyebrow"},b.eyebrow||"讲解动画"),h("h2",{},b.title),pv,h("p",{class:"tkl"},b.note||("约 "+b.mins+" 分钟 · 苏轼讲 · 看完有抢答"))]));
+  stage.append(tkCard("film",{},[h("div",{class:"eyebrow"},b.eyebrow||"讲解动画"),h("h2",{},b.title),pv,h("p",{class:"tkl"},b.note||("约 "+b.mins+" 分钟 · "+(NAME[b.who||"du"]||"")+"讲"))]));
   speaker(dlg,b.who||"du",b.face||"jj",b.say||"请看我准备的一段动画。",{next:open,nextLabel:"▶ 播放动画"})}
 
 /* ---------- 课堂 v3：猜词、投票、心情线、渐隐背诵、目标清单 ---------- */
@@ -879,7 +881,7 @@ function vVote(stage,dlg,b){let v=voteGet(b.id)||b.opts.map(()=>0);const old=b.c
     const row=h("div",{class:"vtrow"},h("button",{class:"vtopt",title:"点一下加 1 票",onclick:()=>{v[i]++;votePut(b.id,v);draw();try{SFX.ok()}catch(e){}}},o),h("div",{class:"vttrack"},ob,bar),n,h("button",{class:"vtm",title:"减 1 票",onclick:()=>{v[i]=Math.max(0,v[i]-1);votePut(b.id,v);draw()}},"−"),on);rows.push({bar,n,ob,on});list.append(row)});
   stage.append(tkCard("vote",b,[h("div",{class:"eyebrow"},b.eyebrow||"举手投票"),h("h2",{},b.q),b.hint?h("p",{class:"tkl"},b.hint):null,list,h("p",{class:"vtnote"},"助教老师：同学举手时，点选项加一票；点「−」减一票。"+(old?"浅色的是开场时的投票。":""))]));
   draw();speaker(dlg,b.who||"du",b.face||"jj",b.say,{next,nextLabel:b.nextLabel||"投完了 ▸"})}
-function vCurve(stage,dlg,b){const W=1000,H=330,n=P1.length,X=i=>40+i*(W-80)/(n-1),Y=l=>H-40-l*(H-90)/3;
+function vCurve(stage,dlg,b){if(b.series)return vCurveS(stage,dlg,b);const W=1000,H=330,n=P1.length,X=i=>40+i*(W-80)/(n-1),Y=l=>H-40-l*(H-90)/3;
   const pts=b.segs.flatMap(sg=>sg.lines.map(i=>[X(i),Y(sg.level)]));const svgNS="http://www.w3.org/2000/svg";
   const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("class","cvsvg");
   let d="";pts.forEach((p,i)=>{if(!i)d="M"+p[0]+","+p[1];else{const q=pts[i-1],mx=(q[0]+p[0])/2;d+=" C"+mx+","+q[1]+" "+mx+","+p[1]+" "+p[0]+","+p[1]}});
@@ -904,6 +906,25 @@ function vFade(stage,dlg,b){const R=b.rounds||4;let r=0;const spans=[];
 function vChk(stage,dlg,b){const items=b.items.map(t=>{const it=h("button",{class:"ckitem",onclick:()=>{it.classList.toggle("on");try{SFX.ok()}catch(e){}}},h("i",{},"✓"),h("span",{},t));return it});
   stage.append(tkCard("chk",b,[h("div",{class:"eyebrow"},b.eyebrow||"我会了吗"),h("h2",{},b.title),h("div",{class:"cklist"},...items),b.note?h("p",{class:"tkl"},b.note):null]));
   speaker(dlg,b.who||"du",b.face||"kx",b.say,{next,nextLabel:b.nextLabel||"继续 ▸"})}
+
+function vCurveS(stage,dlg,b){const W=1000,H=330,n=8,X=i=>40+i*(W-80)/(n-1),Y=l=>H-40-l*(H-90)/3,svgNS="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("class","cvsvg");
+  const parts=b.series.map((sr,si)=>{const pts=sr.segs.flatMap(sg=>sg.lines.map(i=>[X(i),Y(sg.level)]));let d="";pts.forEach((p,i)=>{if(!i)d="M"+p[0]+","+p[1];else{const q=pts[i-1],mx=(q[0]+p[0])/2;d+=" C"+mx+","+q[1]+" "+mx+","+p[1]+" "+p[0]+","+p[1]}});
+    const path=document.createElementNS(svgNS,"path");path.setAttribute("d",d);path.setAttribute("class","cvpath");path.style.stroke=sr.color;svg.append(path);
+    const g=document.createElementNS(svgNS,"g");g.setAttribute("class","cvlab");sr.segs.forEach(sg=>{const i=sg.lines[Math.floor((sg.lines.length-1)/2)];const tx=document.createElementNS(svgNS,"text");tx.setAttribute("x",X(i)+(sg.lines.length%2?0:(W-80)/(n-1)/2));tx.setAttribute("y",Y(sg.level)+(si?34:-16));tx.setAttribute("text-anchor","middle");tx.style.fill=sr.color;tx.style.fontSize="26px";tx.textContent=sg.mood;g.append(tx)});svg.append(g);
+    
+    return {path,g,L:0}});
+  const ticks=h("div",{class:"cvticks"},...(b.ticks||[]).map((t,i)=>h("span",{style:"left:"+(X(i)/W*100)+"%"},t)));
+  const leg=h("div",{class:"cvleg"},...b.series.map(sr=>h("span",{},h("i",{style:"background:"+sr.color}),sr.name)));stage.append(tkCard("curve",b,[h("div",{class:"eyebrow"},b.eyebrow||"两条心情线"),h("h2",{},b.title),leg,h("div",{class:"cvwrap"},svg,ticks)]));
+  parts.forEach(p=>{p.L=p.path.getTotalLength();p.path.style.strokeDasharray=p.L;p.path.style.strokeDashoffset=p.L});let k=0;
+  const show=()=>{const p=parts[k],sr=b.series[k];p.path.style.strokeDashoffset=0;p.g.classList.add("on");k++;
+    speaker(dlg,sr.who||b.who||"du",sr.face||"jj",sr.say,{next:k<parts.length?show:(b.after?()=>speaker(dlg,b.afterWho||b.who||"du",b.afterFace||"kx",b.after,{next}):next),nextLabel:k<parts.length?"下一条线 ▸":"继续 ▸"})};
+  if(b.say)speaker(dlg,b.who||"du",b.face||"jj",b.say,{next:show,nextLabel:"画出来 ▸"});else show()}
+function vQz(stage,dlg,b){let i=0;
+  const step=()=>{if(i>=b.items.length)return next();const it=b.items[i];stage.innerHTML="";const ans=h("div",{class:"qzans"},it.a);
+    stage.append(tkCard("qz",b,[h("div",{class:"eyebrow"},(b.eyebrow||"个人抽答")+"　·　第 "+(i+1)+" 题 / 共 "+b.items.length+" 题"),h("h2",{class:"pkq"},it.q),pickWidget(),h("div",{class:"row"},h("button",{class:"btn",onclick:()=>ans.classList.add("on")},"看答案")),ans]));
+    i++;speaker(dlg,it.who||b.who||"du",it.face||b.face||"jj",it.say||it.q,{next:step,nextLabel:i<b.items.length?"下一题 ▸":"继续 ▸"})};
+  if(b.say)speaker(dlg,b.who||"du",b.face||"jj",b.say,{next:step,nextLabel:"开始 ▸"});else step()}
 function vScore(stage,dlg,b){setTimeout(()=>{const c=stage.querySelector(".card");if(c&&GRP&&!c.querySelector(".rvgo"))c.append(h("button",{class:"btn ghost rvgo",style:"margin-top:14px",onclick:()=>{try{stopAu();bgmStop()}catch(e){}location.hash="r-"+LX.id;location.reload()}},"📖 看本课的课后复习"))},0);const sc=scGet();const mx=Math.max(0,...GRP.map(g=>sc[g.n]||0));
   const clr=h("button",{class:"ghost small",onclick:()=>{if(clr.dataset.ok){scPut({});sbDraw&&sbDraw();render();return}clr.dataset.ok="1";clr.textContent="再点一次，确认清零"}},"三组分数清零");
   stage.append(h("div",{class:"card tk score"},h("div",{class:"eyebrow"},b.eyebrow||"今天的分数"),h("h2",{},b.title||"哪个组领先？"),
