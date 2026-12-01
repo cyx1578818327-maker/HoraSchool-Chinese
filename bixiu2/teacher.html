@@ -58,9 +58,9 @@ td.c{text-align:center;padding:5px}
 <main id="app"></main>
 <script src="assets/config.js"></script>
 <script>
-const ORDER=["il1","il2","il3","il4","afg1","afg2","afg3","afg4","afg5"];
-const SHORT={il1:"众神的争论",il2:"老王出城",il3:"夜入敌营",il4:"归还与葬礼",afg1:"蜀山兀",afg2:"宫中一日",afg3:"楚人一炬",afg4:"后人哀之",afg5:"全文复习"};
-const GRP={il:"伊利亚特",afg:"阿房宫赋"};
+const ORDER=["mg1","il1","il2","il3","il4","afg1","afg2","afg3","afg4","afg5"];
+const SHORT={mg1:"谋攻",il1:"众神的争论",il2:"老王出城",il3:"夜入敌营",il4:"归还与葬礼",afg1:"蜀山兀",afg2:"宫中一日",afg3:"楚人一炬",afg4:"后人哀之",afg5:"全文复习"};
+const GRP={mg:"谋攻",il:"伊利亚特",afg:"阿房宫赋"};
 const $=s=>document.querySelector(s);
 function h(t,a,...c){const e=document.createElement(t);for(const k in a||{}){const v=a[k];if(v==null||v===false)continue;if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="class")e.className=v;else e.setAttribute(k,v)}for(const x of c.flat())if(x!=null&&x!==false)e.append(x.nodeType?x:String(x));return e}
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};

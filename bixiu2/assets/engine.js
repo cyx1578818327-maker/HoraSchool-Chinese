@@ -466,7 +466,7 @@ function summary(code){const a=accStat();const first=S.log.filter(l=>l.a&&l.firs
   const weak=Object.entries(S.at).filter(([k,v])=>v.wr>0&&ATOMS[k]).sort((x,y)=>y[1].wr-x[1].wr).slice(0,8).map(([k,v])=>{const A=ATOMS[k];return (A.k==="w"?`${A.c}（${A.s.slice(0,6)}）`:(A.v[0].q||"").slice(0,10)+"…")+`×${v.wr}`}).join("、");
   const rc=Object.entries(S.rc).map(([k,r])=>r.dict?`第${"①②③④"[r.para]}段${r.step>=3?"":"（未完成）"} ${r.best}%${r.miss?"，错漏："+r.miss.slice(0,20):""}`:`${r.step>=4?"四步完成":"第"+(r.step+1)+"步"}，默写最好 ${r.best}%`).join("；");
   const wr=Object.entries(S.wr).filter(([k,t])=>k!=="xs_title"&&t&&t.trim()).map(([k,t])=>t).map(t=>"· "+t.trim().replace(/\s+/g," ").slice(0,60)).join("\n");
-  return `进度：${S.done?"本课时完成":`第 ${S.pos+1}/${S.q?S.q.length:0} 步（${curScene().chap||""}）`}${BEATS.some(x=>x.t==="test")?"；过关检测 "+(S.test.pass?S.test.pass.score+"%":"未过"):""}；正确率 ${a.pct}%（${a.n}题）；首次正确率 ${fp}%；用时 ${Math.round(S.tm/60000)} 分钟；${LX.palName} ${S.built.length}/${Object.keys(REGIONS).length}\n${S.full!=null?"全文默写 "+S.full+"%；":""}${BEATS.some(x=>x.t==="recite"||x.t==="dictate")?"背诵/默写："+(rc||"未做")+"\n":""}错得多的：${weak||"无"}${wr?"\n写一写：\n"+wr:""}\n——以下是详细记录，供分析用——\n${code}`}
+  return `进度：${S.done?"本课时完成":`第 ${S.pos+1}/${S.q?S.q.length:0} 步（${curScene().chap||""}）`}${BEATS.some(x=>x.t==="test")?"；过关检测 "+(S.test.pass?S.test.pass.score+"%":"未过"):""}；正确率 ${a.pct}%（${a.n}题）；首次正确率 ${fp}%；用时 ${Math.round(S.tm/60000)} 分钟${Object.keys(REGIONS).length?"；"+LX.palName+" "+S.built.length+"/"+Object.keys(REGIONS).length:""}\n${S.full!=null?"全文默写 "+S.full+"%；":""}${BEATS.some(x=>x.t==="recite"||x.t==="dictate")?"背诵/默写："+(rc||"未做")+"\n":""}错得多的：${weak||"无"}${wr?"\n写一写：\n"+wr:""}\n——以下是详细记录，供分析用——\n${code}`}
 function showGate(a){const m=h("div",{class:"modal",onclick:e=>{if(e.target===m)m.remove()}},h("div",{class:"card"},h("h2",{},`正确率 ${a.pct}%，还不能交`),h("p",{},`一共答了 ${a.n} 题，答对 ${a.ok} 题。要达到 80% 才能交给老师。`),
   h("p",{class:"muted"},"往下继续学，错过的题会换个问法再出现，答对了正确率就会上来。"),h("div",{class:"row"},h("button",{class:"btn primary",onclick:()=>m.remove()},"继续学"))));document.body.append(m)}
 async function openSubmit(){const a=accStat();if(a.n>=10&&a.pct<80){showGate(a);return}if(window.SUBMIT_URL)return directSubmit(a);const code=await packCode();const who=S.cls?`${S.name}（${S.cls}）`:S.name;
@@ -937,7 +937,7 @@ addEventListener("keydown",e=>{const tag=document.activeElement?.tagName;if(["TE
   if(/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-k="${e.key}"]:not([disabled])`);if(b){b.click();e.preventDefault()}return}
   const dk={ArrowUp:"n",ArrowDown:"s",ArrowLeft:"w",ArrowRight:"e"}[e.key];if(dk){const b=document.querySelector(".dp-"+dk);if(b){b.click();e.preventDefault();return}}
   if(e.key==="Enter"||e.key===" "){if(document.activeElement?.classList.contains("holdbtn"))return;const g=document.querySelector(".dlg button.go:not([disabled]):not(.holdbtn)");if(g&&document.activeElement!==g){e.preventDefault();g.click()}}});
-if(GRP){document.body.classList.add("clsroom");document.body.append(scoreBoard());lectureSides()}
+try{if(!Object.keys(REGIONS).length){const bb=document.getElementById("bld");if(bb)bb.style.display="none"}}catch(e){}if(GRP){document.body.classList.add("clsroom");document.body.append(scoreBoard());lectureSides()}
 render();
 
 if(PROJ){document.addEventListener("keydown",ev=>{if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;
