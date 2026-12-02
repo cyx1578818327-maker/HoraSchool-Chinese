@@ -134,6 +134,7 @@ var TABS=[['mix','混合刷'],['mean','看句释义'],['fill','听句填字'],['
 document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button data-m="'+t[0]+'"'+(t[0]==MODE?' class="on"':'')+'>'+t[1]+'</button>'}).join('');
 [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){MODE=b.dataset.m;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x==b)});render()}});
 var sel=document.getElementById('who');NAMES.forEach(function(n){var o=document.createElement('option');o.textContent=n;sel.appendChild(o)});
+var go=document.createElement('option');go.textContent='游客';sel.appendChild(go);
 var nm=ls('name');if(nm)sel.value=nm;
 var t0=Date.now();
 document.getElementById('go').onclick=function(){if(!sel.value){alert('请先选择名字');return}ls('name',sel.value);
@@ -144,9 +145,9 @@ document.getElementById('showrep').onclick=function(){
   var r=document.getElementById('rep');if(r.style.display=='block'){r.style.display='none';return}
   var bad={};ITEMS.forEach(function(it){var s=ST[it.id];if(s&&s.w>0&&it.w){var k=it.w+'（'+it.s+'）';bad[k]=(bad[k]||0)+s.w}});
   var top=Object.keys(bad).sort(function(a,b){return bad[b]-bad[a]}).slice(0,12);var u=upd();
-  r.innerHTML='<b>'+sel.value+'</b> · 已掌握 '+u.m+'/'+u.t+' · 本次 '+sess.n+' 题，答对 '+sess.ok+' 题<br><br><b>最常错的字词</b><table>'+(top.length?top.map(function(k){return '<tr><td>'+k+'</td><td>错 '+bad[k]+' 次</td></tr>'}).join(''):'<tr><td>还没有错题</td></tr>')+'</table><br><button class="next" id="send">交给老师</button> <span id="sst" class="pop"></span>';
+  r.innerHTML='<b>'+sel.value+'</b> · 已掌握 '+u.m+'/'+u.t+' · 本次 '+sess.n+' 题，答对 '+sess.ok+' 题<br><br><b>最常错的字词</b><table>'+(top.length?top.map(function(k){return '<tr><td>'+k+'</td><td>错 '+bad[k]+' 次</td></tr>'}).join(''):'<tr><td>还没有错题</td></tr>')+'</table><br>'+(sel.value=='游客'?'<span class="pop">游客预览，不交给老师。</span>':'<button class="next" id="send">交给老师</button> <span id="sst" class="pop"></span>');
   r.style.display='block';
-  document.getElementById('send').onclick=function(){if(!window.HORA){document.getElementById('sst').textContent='暂时连不上，请稍后再试';return}
+  if(document.getElementById('send'))document.getElementById('send').onclick=function(){if(!window.HORA){document.getElementById('sst').textContent='暂时连不上，请稍后再试';return}
     window.HORA({name:sel.value,cls:'',done:u.m,pct:Math.round(u.m/u.t*100),fp:'',min:Math.round((Date.now()-t0)/60000),
       summary:'谋攻字词刷题：掌握 '+u.m+'/'+u.t+'；本次 '+sess.n+' 题，对 '+sess.ok+'；常错：'+top.slice(0,6).join('、'),writing:''},document.getElementById('sst'))}};
 </script>
