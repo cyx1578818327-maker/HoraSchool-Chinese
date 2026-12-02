@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>谋攻字词刷题</title>
+<style>
+:root{--bg:#F2ECE0;--card:#FBF8F1;--ink:#2A2621;--ink2:#6E655A;--line:#D9CDB4;--acc:#4E7A66;--acc2:#E3EDE6;--red:#B5452F;--red2:#F6E3DD;--gold:#B08A3A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong",serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:6px 0}.sub{color:var(--ink2);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.stats{display:flex;gap:16px;font-size:14px;color:var(--ink2);flex-wrap:wrap}.stats b{color:var(--ink);font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card{background:var(--card);border-radius:14px;padding:22px 20px;box-shadow:0 6px 20px rgba(60,40,20,.08)}
+.kind{font-size:13px;letter-spacing:.1em;color:var(--acc);font-weight:700}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--gold);color:var(--gold);border-radius:10px;padding:1px 8px;margin-left:8px;letter-spacing:0}
+.sent{font-size:28px;line-height:1.7;margin:14px 0 6px;letter-spacing:.04em}
+em{font-style:normal;color:var(--red);font-weight:700}
+.sent em{font-style:normal;color:var(--red);border-bottom:3px solid var(--red);padding:0 2px}
+.sent .blank{display:inline-block;min-width:1.2em;border-bottom:3px solid var(--acc);color:var(--acc);text-align:center}
+.sent.hide{filter:blur(7px);user-select:none}
+.q{font-size:17px;color:var(--ink2);margin:8px 0 12px}
+.spk{font:inherit;font-size:16px;background:var(--acc);color:#fff;border:0;border-radius:22px;padding:8px 16px;cursor:pointer}
+.spk.slow{background:var(--acc2);color:var(--acc)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{font:inherit;text-align:left;font-size:18px;line-height:1.45;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.opts.chars{grid-template-columns:repeat(4,1fr)}.opts.chars button{text-align:center;font-size:30px}
+.opts button.ok{border-color:var(--acc);background:var(--acc2)}
+.opts button.no{border-color:var(--red);background:var(--red2);text-decoration:line-through}
+.opts button:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px;border-radius:10px;font-size:17px;line-height:1.6;display:none}
+.fb.ok{display:block;background:var(--acc2)}.fb.no{display:block;background:var(--red2)}
+.fb .full{font-size:20px;margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.next{font:inherit;font-size:18px;background:var(--ink);color:#fff;border:0;border-radius:24px;padding:10px 26px;cursor:pointer}
+.next:disabled{opacity:.3}
+.streak{font-size:15px;color:var(--gold)}
+.start{text-align:center}.start p{line-height:1.8;text-align:left}
+select{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px}
+.foot{margin-top:24px;font-size:13px;color:var(--ink2);line-height:1.7}
+.pop{font-size:15px;color:var(--ink2)}
+#rep{display:none}.rep table{width:100%;border-collapse:collapse;font-size:15px}.rep td{border-bottom:1px solid var(--line);padding:6px 4px}
+@media(max-width:520px){.sent{font-size:23px}.opts.chars button{font-size:26px}}
+</style></head><body><div class="wrap">
+<header><div><a href="index.html#mg" style="color:#6E655A;text-decoration:none;font-size:14px">‹ 返回《谋攻》</a><h1>《谋攻》字词刷题</h1><div class="sub">每个字词都放回原句里练 · 先听句子，再作答 · 错的会再回来</div></div></header>
+<div id="start" class="card start">
+<p>📌 <b>背景</b>：《谋攻》选自《孙子兵法》，作者孙武是春秋末年的军事家。这一篇讲的是：最高明的胜利，是不打仗就让对方屈服。文中很多字和今天的意思不一样，只有放回句子里，才能读懂。</p>
+<p>🎧 每道题都会先<b>朗读原句</b>。请戴好耳机，跟着默读一遍再作答。<br>✏️ 题型轮换：<b>看句释义</b>（红字是什么意思）· <b>听句填字</b>（听，补出空着的字）· <b>听句选句意</b>（先只听不看，再选翻译）。<br>🔁 答错的题几道之后会再出现；同一个字词连对三次才算“掌握”。</p>
+<p>你的名字：<select id="who"><option value="">请选择</option></select></p>
+<button class="next" id="go">开始刷题</button>
+</div>
+<div id="main" style="display:none">
+<div class="bar"><i id="pbar"></i></div>
+<div class="stats"><span>已掌握 <b id="mst">0</b>/<b id="tot">0</b></span><span>本次做题 <b id="cnt">0</b></span><span>正确率 <b id="acc">–</b></span><span class="streak" id="stk"></span></div>
+<div class="tabs" id="tabs"></div>
+<div class="card" id="qc"></div>
+<div class="nav"><span><label class="pop"><input type="checkbox" id="auto" checked> 自动朗读</label></span><span><button class="btn" id="showrep">我的成绩</button> <button class="next" id="nx" disabled>下一题 ▸</button></span></div>
+<div id="rep" class="card rep" style="margin-top:14px"></div>
+</div>
+<div class="foot">进度只保存在这台电脑的浏览器里。朗读为电脑合成语音，个别读音以课本注音为准。</div>
+</div>
+<script>
+var BANK={"B": [["凡用兵之法", "凡", "大凡，凡是", ["平凡，普通", "所有的人", "只有，仅仅"], "实词"], ["凡用兵之法", "法", "法则，规律", ["法律，刑法", "方法，技巧", "效法，学习"], "实词"], ["全国为上，破国次之", "全", "使……完整（使敌国完整地降服）", ["全部，整个", "保全自己的国家", "全力，竭尽"], "词类活用"], ["全国为上，破国次之", "国", "诸侯国", ["全国百姓", "国都，都城", "国家的军队"], "古今异义"], ["全国为上，破国次之", "上", "上策，最好的", ["上面，上方", "登上，进攻", "君主，皇帝"], "实词"], ["全国为上，破国次之", "破", "攻破，击破", ["破坏，毁掉", "破裂，破碎", "破格，打破常规"], "实词"], ["全国为上，破国次之", "次", "次一等", ["次序，顺序", "一次，回", "临时驻扎"], "实词"], ["全军为上，破军次之", "军", "古代军队编制，一万二千五百人", ["五百人", "一百人", "泛指士兵"], "实词"], ["全旅为上，破旅次之", "旅", "古代军队编制，五百人", ["旅行，出行", "一万二千五百人", "商旅，客人"], "实词"], ["全卒为上，破卒次之", "卒", "古代军队编制，一百人", ["终于，最后", "死亡", "五人"], "一词多义"], ["全伍为上，破伍次之", "伍", "古代军队编制，五人", ["五百人", "队伍，行列", "同伴，同类"], "实词"], ["是故百战百胜，非善之善者也", "是故", "因此，所以", ["这是缘故", "这个原因", "是不是"], "虚词"], ["是故百战百胜，非善之善者也", "善", "高明，好", ["善良", "擅长", "友好，交好"], "实词"], ["是故百战百胜，非善之善者也", "非……也", "不是……（否定判断）", ["不对……", "除非……", "非常……"], "句式"], ["不战而屈人之兵，善之善者也", "屈", "使……屈服", ["委屈，冤屈", "弯曲", "屈服，服从"], "词类活用"], ["不战而屈人之兵，善之善者也", "兵", "军队", ["兵器，武器", "战争", "用兵的策略"], "一词多义"], ["故上兵伐谋", "上兵", "上等的用兵策略", ["上等的士兵", "上等的兵器", "上阵的士兵"], "一词多义"], ["故上兵伐谋", "伐", "攻打，战胜", ["砍伐", "夸耀", "讨伐有罪的人"], "实词"], ["故上兵伐谋", "谋", "谋略，计谋", ["谋士", "商量，谋划", "图谋，企图"], "实词"], ["其次伐交", "交", "外交，结交诸侯的关系", ["交战", "交换", "交情，朋友"], "实词"], ["其次伐兵", "兵", "军队", ["兵器", "士兵个人", "兵法"], "一词多义"], ["其下攻城", "下", "下策，最差的", ["下面", "攻下", "下等的士兵"], "实词"], ["攻城之法，为不得已", "为", "是", ["成为", "因为，为了", "做，造"], "实词"], ["攻城之法，为不得已", "不得已", "没有办法，不得不这样", ["不能得到", "不能停止", "不允许"], "实词"], ["修橹轒辒", "修", "修造，制造", ["修理旧的", "修养", "长，高"], "实词"], ["修橹轒辒", "橹", "大盾牌", ["船桨", "瞭望楼", "攻城车"], "实词"], ["修橹轒辒", "轒辒", "攻城用的四轮车", ["大盾牌", "土山", "运粮的车"], "实词"], ["具器械，三月而后成", "具", "准备", ["具有", "器具，用具", "全，都"], "实词"], ["具器械，三月而后成", "成", "完成，造好", ["成功，胜利", "成为", "成全"], "实词"], ["距闉，又三月而后已", "距", "通“具”，修治（堆筑）", ["距离", "抵抗，通“拒”", "鸡爪后面的突出部分"], "通假字"], ["距闉，又三月而后已", "闉", "通“堙”，土山", ["城门", "城墙", "瓮城"], "通假字"], ["距闉，又三月而后已", "已", "完毕，完成", ["已经", "停止，罢休", "太，过分"], "一词多义"], ["将不胜其忿而蚁附之", "将", "将领，将帅（读 jiàng）", ["将要", "带领", "请，愿"], "实词"], ["将不胜其忿而蚁附之", "胜", "能承受，禁得住", ["胜利", "超过", "优美的"], "一词多义"], ["将不胜其忿而蚁附之", "忿", "愤怒，气愤", ["怨恨别人", "心急，着急", "害怕"], "实词"], ["将不胜其忿而蚁附之", "蚁", "像蚂蚁一样（名词作状语）", ["蚂蚁", "使……像蚂蚁", "众多的士兵"], "词类活用"], ["将不胜其忿而蚁附之", "附", "攀附，攀爬（登城）", ["依附，归附", "附带", "靠近，贴近敌人"], "实词"], ["杀士卒三分之一", "士卒", "士兵", ["读书人和士兵", "军官", "一百人的编制"], "实词"], ["而城不拔者，此攻之灾也", "拔", "攻下，攻取", ["拔出", "提拔", "超出"], "实词"], ["而城不拔者，此攻之灾也", "灾", "灾难，祸害", ["火灾", "天灾", "损失的士兵"], "实词"], ["而城不拔者，此攻之灾也", "此……也", "这是……（判断句）", ["此时……", "这样……吗", "像这样……"], "句式"], ["故善用兵者，屈人之兵而非战也", "善", "善于，擅长", ["高明", "善良", "好的结果"], "一词多义"], ["故善用兵者，屈人之兵而非战也", "非战", "不是靠交战", ["反对战争", "没有战争", "不善于作战"], "实词"], ["拔人之城而非攻也", "攻", "强攻，攻打", ["进攻的方法", "攻击别人", "专攻，研究"], "实词"], ["毁人之国而非久也", "毁", "毁灭，灭掉", ["毁坏东西", "诋毁，说坏话", "毁约"], "实词"], ["毁人之国而非久也", "久", "旷日持久，拖得很久", ["长久的国家", "久经沙场", "很久以前"], "实词"], ["必以全争于天下", "以", "用，凭借", ["因为", "认为", "来，用来"], "虚词"], ["必以全争于天下", "全", "全胜的战略（使敌完整地降服）", ["全部的军队", "全国的人", "保全自己"], "一词多义"], ["必以全争于天下", "于", "在", ["比", "对于", "被"], "虚词"], ["故兵不顿而利可全", "顿", "困顿，疲惫", ["停顿", "一顿饭", "叩头"], "实词"], ["故兵不顿而利可全", "全", "完全，全部（得到）", ["使……完整", "保全军队", "全胜的战略"], "一词多义"], ["此谋攻之法也", "法", "方法，法则", ["法律", "效法", "佛法"], "实词"], ["故用兵之法，十则围之", "则", "就", ["法则", "却", "那么，如果"], "虚词"], ["故用兵之法，十则围之", "围", "包围", ["围墙", "周长", "守卫"], "实词"], ["五则攻之", "攻", "进攻", ["围攻", "攻读", "攻城器械"], "实词"], ["倍则战之", "倍", "有两倍于敌的兵力", ["加倍地", "背靠背", "比原来多一倍的时间"], "实词"], ["敌则能分之", "敌", "对等，相当（兵力和敌人差不多）", ["敌人", "抵挡", "仇恨"], "一词多义"], ["敌则能分之", "分", "分散（敌人的兵力）", ["分开自己的军队", "分配", "区分"], "实词"], ["少则能逃之", "逃", "撤退，摆脱敌人", ["逃跑投降", "躲藏", "逃避责任"], "实词"], ["不若则能避之", "不若", "不如（比不上敌人）", ["不像", "不要", "如果不"], "实词"], ["不若则能避之", "避", "避开，避免与敌交战", ["躲雨", "回避问题", "退让"], "实词"], ["故小敌之坚，大敌之擒也", "小敌", "弱小的部队", ["小股敌人", "小的敌国", "年轻的敌人"], "一词多义"], ["故小敌之坚，大敌之擒也", "坚", "坚守硬拼（与强敌硬拼）", ["坚固的城池", "坚硬", "坚定的意志"], "实词"], ["故小敌之坚，大敌之擒也", "擒", "俘虏（成为强敌的俘虏）", ["擒住，捉住敌人", "擒拿的手法", "擒获的武器"], "实词"], ["夫将者，国之辅也", "夫", "句首发语词，无实义", ["丈夫", "成年男子", "那个，那些"], "虚词"], ["夫将者，国之辅也", "辅", "辅佐的人（本指车两旁的辅木）", ["辅导", "辅助的器械", "副手，助手的职位"], "实词"], ["夫将者，国之辅也", "者……也", "……是……（判断句）", ["……的人……啊", "……的东西……吗", "……的时候……了"], "句式"], ["辅周则国必强", "周", "周全，周密（将帅才智周备）", ["周朝", "周围", "周到地照顾"], "实词"], ["辅隙则国必弱", "隙", "有缺陷，有漏洞（才智欠缺）", ["缝隙", "空闲", "嫌隙，矛盾"], "实词"], ["故君之所以患于军者三", "患", "危害，贻害", ["担忧", "患病", "灾祸"], "实词"], ["不知军之不可以进而谓之进", "谓", "使", ["说", "叫做", "以为"], "一词多义"], ["不知军之不可以退而谓之退，是谓縻军", "是谓", "这叫做", ["这是说", "是不是说", "因此说"], "实词"], ["不知军之不可以退而谓之退，是谓縻军", "縻", "束缚，牵制", ["浪费", "牛绳", "糜烂"], "实词"], ["不知三军之事而同三军之政", "同", "参与，干预", ["相同", "一起", "会同，会盟"], "古今异义"], ["不知三军之事而同三军之政", "政", "军中的政务，内部事务", ["政治", "政府", "政策"], "实词"], ["则军士惑矣", "惑", "迷惑，不知所措", ["怀疑", "诱惑", "糊涂的人"], "实词"], ["不知三军之权而同三军之任", "权", "权变，机动灵活的谋略", ["权力", "秤锤", "暂且"], "实词"], ["不知三军之权而同三军之任", "任", "指挥，将帅的职责", ["任用", "任凭", "负担"], "实词"], ["则军士疑矣", "疑", "疑虑，不敢放手", ["疑问", "迷惑", "好像"], "实词"], ["三军既惑且疑", "既……且……", "又……又……", ["已经……而且……", "既然……那么……", "先……后……"], "虚词"], ["则诸侯之难至矣", "难", "灾难（诸侯乘机来攻）", ["困难，不容易", "责难", "难道"], "实词"], ["是谓乱军引胜", "乱军引胜", "自乱军心，导致敌人取胜", ["扰乱敌军，引来胜利", "乱军之中取胜", "用乱军引诱敌人"], "实词"], ["故知胜有五", "知", "预知，预先知道", ["知识", "知己", "主管"], "实词"], ["知可以战与不可以战者胜", "可以", "可以凭借，能够", ["可以（表示允许）", "值得", "可能"], "古今异义"], ["识众寡之用者胜", "识", "懂得，知道", ["认识的人", "见识", "标记"], "实词"], ["识众寡之用者胜", "众寡", "兵多兵少", ["众人和寡妇", "群众和少数人", "多数和少数意见"], "实词"], ["上下同欲者胜", "同欲", "愿望一致，同心同德", ["欲望相同", "想要同样的东西", "一起想家"], "实词"], ["以虞待不虞者胜", "虞", "预料，事先有准备", ["虞国", "忧虑", "欺骗"], "实词"], ["以虞待不虞者胜", "待", "对付，对待", ["等待", "招待", "依靠"], "实词"], ["将能而君不御者胜", "能", "有才能", ["能够", "能量", "能人"], "实词"], ["将能而君不御者胜", "御", "驾驭，牵制", ["抵御", "皇帝用的", "驾车的人"], "实词"], ["此五者，知胜之道也", "道", "方法，途径", ["道路", "道理", "说"], "实词"], ["知己知彼，百战不殆", "彼", "对方，敌人", ["那，那个", "他人的长处", "别处"], "实词"], ["知己知彼，百战不殆", "殆", "危险", ["几乎，大概", "失败", "懒惰"], "实词"], ["不知彼而知己，一胜一负", "一胜一负", "胜负各半，没有必胜的把握", ["胜一次败一次", "先胜后负", "赢一个输一个"], "实词"], ["不知彼，不知己，每战必殆", "每", "每次", ["每个人", "常常", "虽然"], "实词"]], "S": [["全国为上，破国次之", "使敌国完整地降服是上策，用武力攻破敌国就次一等。", ["保全自己的国家是上策，攻破敌国次一等。", "全国团结是上策，国家破败次一等。", "把全国的军队都派出去是上策，打破敌国次一等。"]], ["是故百战百胜，非善之善者也", "所以打一百仗赢一百仗，并不是高明中最高明的。", ["所以打一百仗赢一百仗，就是最高明的。", "所以百战百胜的人，不是善良的人。", "所以打了一百仗，才算是好将军。"]], ["不战而屈人之兵，善之善者也", "不经过交战就使敌人的军队屈服，才是高明中最高明的。", ["不打仗，自己的军队就屈服了，这是最好的。", "不和别人的军队交战，是善良的表现。", "不交战而让敌人委屈，是最好的办法。"]], ["故上兵伐谋，其次伐交，其次伐兵，其下攻城", "最好的是在谋略上战胜敌人，其次是在外交上，再次是打败敌军，最下策是攻城。", ["最好的士兵会谋划，其次会交朋友，再次会打仗，最差的才去攻城。", "上等的兵器用来砍伐，其次用来交换，再次用来打仗，最后用来攻城。", "先谋划，再交战，再派兵，最后攻城，这是打仗的顺序。"]], ["攻城之法，为不得已", "攻城这种办法，是不得已才用的。", ["攻城的方法，是不能得到的。", "攻城之后，就不能停止了。", "攻城的法则，不允许随便改变。"]], ["将不胜其忿而蚁附之，杀士卒三分之一，而城不拔者，此攻之灾也", "将领控制不住愤怒，驱使士兵像蚂蚁一样爬城，士兵死了三分之一，城还没攻下，这就是攻城的灾难。", ["将领打不赢就很愤怒，派蚂蚁一样多的士兵攻城，杀了敌人三分之一，城却没有拔出来，这是攻城的灾难。", "将领不能取胜，士兵像蚂蚁一样逃走，死了三分之一，城还是攻不下来，这是天灾。", "将领胜不了，就附和士兵，杀了三分之一的士兵，城没有攻下，这是攻城的错误。"]], ["故善用兵者，屈人之兵而非战也，拔人之城而非攻也，毁人之国而非久也", "所以善于用兵的人，使敌军屈服不靠硬拼，攻下敌城不靠强攻，灭掉敌国不靠久战。", ["所以善良的用兵者，让敌人屈服却不打仗，攻城却不进攻，毁掉国家却不长久。", "所以善于用兵的人，不屈服、不打仗、不攻城、不久留。", "所以好的士兵，打败敌人以后不再作战，攻下城池以后不再进攻，毁掉国家以后不久留。"]], ["故兵不顿而利可全", "所以军队不疲惫，利益却能完全得到。", ["所以士兵不停顿，就能保全利益。", "所以兵器不钝，利益就可以保全。", "所以军队不吃饭，也能得到全部的利益。"]], ["十则围之，五则攻之，倍则战之", "有十倍于敌的兵力就包围敌人，五倍就进攻，两倍就与敌交战。", ["打十次就包围，打五次就进攻，加倍就作战。", "十个人就包围，五个人就进攻，加倍努力就作战。", "十天就包围，五天就进攻，过一倍的时间就交战。"]], ["敌则能分之，少则能逃之，不若则能避之", "兵力相当就设法分散敌人，兵力少就要撤退，不如敌人就要避免交战。", ["遇到敌人就分开，人少就逃跑，打不过就躲起来投降。", "敌人来了能分开他们，敌人少了能赶走他们，敌人不行就避开他们。", "和敌人一样就分兵，比敌人少就逃，如果不行就回避。"]], ["故小敌之坚，大敌之擒也", "弱小的部队如果和强敌硬拼，就会成为强敌的俘虏。", ["小股敌人很坚固，大股敌人能被擒住。", "小的敌人坚持，大的敌人投降。", "打小敌要坚决，打大敌要擒获。"]], ["夫将者，国之辅也。辅周则国必强，辅隙则国必弱", "将帅是国家的辅佐。辅佐周全国家就一定强盛，辅佐有漏洞国家就一定衰弱。", ["将要成为国家的辅助。周朝辅佐就强，缝隙辅佐就弱。", "将领，是国家辅导的人。辅导得周到国家就强，辅导有空闲国家就弱。", "丈夫和将领都是国家的辅助，周围有辅助就强，有缝隙就弱。"]], ["不知军之不可以进而谓之进，不知军之不可以退而谓之退，是谓縻军", "不知道军队不可以前进却让它前进，不知道军队不可以后退却让它后退，这叫做束缚军队。", ["不知道军队不能前进，却说它在前进；不知道不能后退，却说它在后退，这叫浪费军队。", "不了解军队，不能前进也不能后退，这叫做困住的军队。", "不知道军队可以前进就叫它前进，不知道可以后退就叫它后退，这叫做牛绳一样的军队。"]], ["三军既惑且疑，则诸侯之难至矣。是谓乱军引胜", "全军又迷惑又疑虑，诸侯乘机进攻的灾难就来了。这就叫自乱军心，导致敌人取胜。", ["三军已经迷惑而且怀疑，诸侯就难以到来了。这叫扰乱敌军取得胜利。", "三支军队又迷惑又怀疑，诸侯遇到了困难。这叫乱军之中赢得胜利。", "军队迷惑了，诸侯就责难他们。这叫用乱军引诱敌人。"]], ["以虞待不虞者胜", "以事先有准备对付事先没有准备的，就能取胜。", ["用虞国对付别的国家，就能取胜。", "用快乐对待不快乐的人，就能胜利。", "等待没有忧虑的人，就能胜利。"]], ["将能而君不御者胜", "将帅有才能而国君不牵制，就能取胜。", ["将领能够打仗，国君不用抵御，就能胜利。", "将要能干的时候，君主不驾车，就会胜利。", "将领能够取胜，国君就不用亲自上阵。"]], ["知己知彼，百战不殆", "了解敌人也了解自己，打多少次仗都没有危险。", ["了解自己也了解对方，一百次战斗都能胜利。", "知道自己就知道别人，打一百仗不会懒惰。", "知道自己和那个人，一百次战斗都不失败。"]], ["不知彼而知己，一胜一负", "不了解敌人而了解自己，胜负各半（没有必胜的把握）。", ["不知道对方但知道自己，一定先胜后败。", "不了解对方而了解自己，打一胜仗就会输一仗。", "不知道那个人只知道自己，胜利一次负担一次。"]]]},SENTS=["凡用兵之法", "全国为上，破国次之", "全军为上，破军次之", "全旅为上，破旅次之", "全卒为上，破卒次之", "全伍为上，破伍次之", "是故百战百胜，非善之善者也", "不战而屈人之兵，善之善者也", "故上兵伐谋", "其次伐交", "其次伐兵", "其下攻城", "攻城之法，为不得已", "修橹轒辒", "具器械，三月而后成", "距闉，又三月而后已", "将不胜其忿而蚁附之", "杀士卒三分之一", "而城不拔者，此攻之灾也", "故善用兵者，屈人之兵而非战也", "拔人之城而非攻也", "毁人之国而非久也", "必以全争于天下", "故兵不顿而利可全", "此谋攻之法也", "故用兵之法，十则围之", "五则攻之", "倍则战之", "敌则能分之", "少则能逃之", "不若则能避之", "故小敌之坚，大敌之擒也", "夫将者，国之辅也", "辅周则国必强", "辅隙则国必弱", "故君之所以患于军者三", "不知军之不可以进而谓之进", "不知军之不可以退而谓之退，是谓縻军", "不知三军之事而同三军之政", "则军士惑矣", "不知三军之权而同三军之任", "则军士疑矣", "三军既惑且疑", "则诸侯之难至矣", "是谓乱军引胜", "故知胜有五", "知可以战与不可以战者胜", "识众寡之用者胜", "上下同欲者胜", "以虞待不虞者胜", "将能而君不御者胜", "此五者，知胜之道也", "知己知彼，百战不殆", "不知彼而知己，一胜一负", "不知彼，不知己，每战必殆", "故上兵伐谋，其次伐交，其次伐兵，其下攻城", "将不胜其忿而蚁附之，杀士卒三分之一，而城不拔者，此攻之灾也", "故善用兵者，屈人之兵而非战也，拔人之城而非攻也，毁人之国而非久也", "十则围之，五则攻之，倍则战之", "敌则能分之，少则能逃之，不若则能避之", "夫将者，国之辅也。辅周则国必强，辅隙则国必弱", "不知军之不可以进而谓之进，不知军之不可以退而谓之退，是谓縻军", "三军既惑且疑，则诸侯之难至矣。是谓乱军引胜"],NAMES=["李羽璇", "江凯勒", "方以乐", "江雅歌", "周伊夏", "何一", "江约牧", "邱宇翔", "单伟恩"];
+var AUD={};SENTS.forEach(function(s,i){AUD[s]='mgshua/s'+i+'.mp3'});
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('mgshua_'+k));localStorage.setItem('mgshua_'+k,JSON.stringify(v))}catch(e){return null}}
+// 题目
+var ITEMS=[];
+BANK.B.forEach(function(b,i){ITEMS.push({id:'m'+i,t:'mean',s:b[0],w:b[1],a:b[2],d:b[3],c:b[4]});
+  if(b[1].length==1&&b[4]!='句式') ITEMS.push({id:'f'+i,t:'fill',s:b[0],w:b[1],a:b[2],c:b[4]})});
+BANK.S.forEach(function(s,i){ITEMS.push({id:'s'+i,t:'sent',s:s[0],a:s[1],d:s[2]})});
+var CHARS=[];BANK.B.forEach(function(b){if(b[1].length==1&&CHARS.indexOf(b[1])<0)CHARS.push(b[1])});
+var ST=ls('st')||{},MODE='mix',cur=null,hist=[],sess={n:0,ok:0,streak:0},queue=[];
+function box(id){return (ST[id]||{}).b||0}
+function pool(){return ITEMS.filter(function(it){if(MODE=='mix')return true;if(MODE=='wrong')return (ST[it.id]||{}).w>0&&box(it.id)<3;return it.t==MODE})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(){
+  for(var k=0;k<queue.length;k++){queue[k].wait--;}
+  var due=queue.findIndex(function(q){return q.wait<=0&&pool().some(function(p){return p.id==q.id})});
+  if(due>=0){var id=queue.splice(due,1)[0].id;return ITEMS.find(function(x){return x.id==id})}
+  var P=pool();if(!P.length)return null;
+  var recent=hist.slice(-6);var C=P.filter(function(p){return recent.indexOf(p.s+'|'+(p.w||''))<0});if(!C.length)C=P;
+  var W=C.map(function(p){var b=box(p.id),seen=ST[p.id]?1:0;return b>=3?0.25:(seen?(4-b)*2:3)});
+  var sum=W.reduce(function(a,b){return a+b},0),r=Math.random()*sum;
+  for(var i=0;i<C.length;i++){r-=W[i];if(r<=0)return C[i]}return C[C.length-1]}
+var au=new Audio();
+function play(s,rate){au.pause();au.src=AUD[s];au.playbackRate=rate||1;au.play().catch(function(){})}
+function hl(s,w,blank){
+  if(w.indexOf('……')>=0){var ps=w.split('……'),o=s;ps.forEach(function(p){if(p)o=o.replace(p,'\u0001'+p+'\u0002')});return o.replace(/\u0001/g,'<em>').replace(/\u0002/g,'</em>')}
+  var i=s.indexOf(w);return s.slice(0,i)+(blank?'<span class="blank">？</span>':'<em>'+w+'</em>')+s.slice(i+w.length)}
+var KN={mean:'看句释义',fill:'听句填字',sent:'听句选句意'};
+function render(){
+  var it=pick();var qc=document.getElementById('qc');
+  if(!it){qc.innerHTML='<div class="q">这一类题都已掌握 🎉 换一个模式继续练吧。</div>';return}
+  cur=it;hist.push(it.s+'|'+(it.w||''));var opts,h='';
+  h+='<div class="kind">'+KN[it.t]+(it.c?'<span class="tag">'+it.c+'</span>':'')+'</div>';
+  if(it.t=='mean'){h+='<div class="sent">'+hl(it.s,it.w)+'</div><div class="q">句中红色的「'+it.w+'」是什么意思？</div>';opts=shuf([it.a].concat(it.d))}
+  else if(it.t=='fill'){h+='<div class="sent">'+hl(it.s,it.w,1)+'</div><div class="q">听句子，空着的是哪个字？</div>';
+    var ds=shuf(CHARS.filter(function(c){return c!=it.w&&it.s.indexOf(c)<0})).slice(0,3);opts=shuf([it.w].concat(ds))}
+  else{h+='<div class="sent hide" id="st">'+it.s+'</div><div class="q">先只听，不看原文。这句话的意思是？（听完可点“看原文”）</div>';opts=shuf([it.a].concat(it.d))}
+  h+='<div><button class="spk" id="p1">🔊 再听一遍</button> <button class="spk slow" id="p2">🐢 慢一点</button>'+(it.t=='sent'?' <button class="spk slow" id="p3">👀 看原文</button>':'')+'</div>';
+  h+='<div class="opts'+(it.t=='fill'?' chars':'')+'" id="op">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><div class="fb" id="fb"></div>';
+  qc.innerHTML=h;document.getElementById('nx').disabled=true;
+  document.getElementById('p1').onclick=function(){play(it.s,1)};document.getElementById('p2').onclick=function(){play(it.s,.75)};
+  if(it.t=='sent')document.getElementById('p3').onclick=function(){document.getElementById('st').classList.remove('hide')};
+  var tried=0;
+  [].forEach.call(document.querySelectorAll('#op button'),function(b){b.onclick=function(){
+    var ans=it.t=='fill'?it.w:it.a,ok=b.textContent==ans;
+    if(!ok){b.classList.add('no');b.disabled=true;tried++;
+      if(tried==1){mark(it,false);var fb=document.getElementById('fb');fb.className='fb no';fb.innerHTML='不对，再听一遍，想一想。'+(it.t=='mean'?'把选项放回句子里读读看。':'');play(it.s,.85);return}}
+    else{b.classList.add('ok');if(!tried)mark(it,true)}
+    [].forEach.call(document.querySelectorAll('#op button'),function(x){x.disabled=true;if(x.textContent==ans)x.classList.add('ok')});
+    var st=document.getElementById('st');if(st)st.classList.remove('hide');
+    if(it.t=='fill')document.querySelector('.sent').innerHTML=hl(it.s,it.w);
+    var fb=document.getElementById('fb');fb.className='fb '+(tried?'no':'ok');
+    fb.innerHTML=(tried?'答案在这里，记一记：':(['对了！','好耳朵！','没错！','漂亮！'][Math.random()*4|0]))+
+      '<div class="full">'+(it.w?hl(it.s,it.w):it.s)+'</div>'+(it.w?'「<b>'+it.w+'</b>」：'+it.a:'<b>句意：</b>'+it.a)+
+      (it.t=='fill'?'':'')+'<div class="pop" style="margin-top:6px">'+(tried?'这道题过几题会再出现。':'已连对 '+box(it.id)+'/3 次')+'</div>';
+    document.getElementById('nx').disabled=false;document.getElementById('nx').focus();upd()}});
+  if(document.getElementById('auto').checked)setTimeout(function(){play(it.s,1)},250)}
+function mark(it,ok){var r=ST[it.id]||{b:0,w:0,r:0};sess.n++;
+  if(ok){r.b=Math.min(3,r.b+1);r.r++;sess.ok++;sess.streak++}else{r.b=0;r.w++;sess.streak=0;queue.push({id:it.id,wait:3+(Math.random()*2|0)})}
+  ST[it.id]=r;ls('st',ST)}
+function key(it){return it.w?it.s+'|'+it.w:'S|'+it.s}
+function upd(){
+  // 掌握 = 这个字词（或句子）相关题都连对3次
+  var g={};ITEMS.forEach(function(it){var k=key(it);(g[k]=g[k]||[]).push(it)});
+  var ks=Object.keys(g),m=ks.filter(function(k){return g[k].every(function(it){return box(it.id)>=3})}).length;
+  document.getElementById('mst').textContent=m;document.getElementById('tot').textContent=ks.length;
+  document.getElementById('pbar').style.width=(m/ks.length*100)+'%';
+  document.getElementById('cnt').textContent=sess.n;document.getElementById('acc').textContent=sess.n?Math.round(sess.ok/sess.n*100)+'%':'–';
+  document.getElementById('stk').textContent=sess.streak>=3?'🔥 连对 '+sess.streak:'';
+  return {m:m,t:ks.length}}
+var TABS=[['mix','混合刷'],['mean','看句释义'],['fill','听句填字'],['sent','听句选句意'],['wrong','错题本']];
+document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button data-m="'+t[0]+'"'+(t[0]==MODE?' class="on"':'')+'>'+t[1]+'</button>'}).join('');
+[].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){MODE=b.dataset.m;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x==b)});render()}});
+var sel=document.getElementById('who');NAMES.forEach(function(n){var o=document.createElement('option');o.textContent=n;sel.appendChild(o)});
+var nm=ls('name');if(nm)sel.value=nm;
+var t0=Date.now();
+document.getElementById('go').onclick=function(){if(!sel.value){alert('请先选择名字');return}ls('name',sel.value);
+  document.getElementById('start').style.display='none';document.getElementById('main').style.display='block';upd();render()};
+document.getElementById('nx').onclick=function(){render();window.scrollTo(0,0)};
+document.addEventListener('keydown',function(e){if(e.key=='Enter'&&!document.getElementById('nx').disabled)document.getElementById('nx').click()});
+document.getElementById('showrep').onclick=function(){
+  var r=document.getElementById('rep');if(r.style.display=='block'){r.style.display='none';return}
+  var bad={};ITEMS.forEach(function(it){var s=ST[it.id];if(s&&s.w>0&&it.w){var k=it.w+'（'+it.s+'）';bad[k]=(bad[k]||0)+s.w}});
+  var top=Object.keys(bad).sort(function(a,b){return bad[b]-bad[a]}).slice(0,12);var u=upd();
+  r.innerHTML='<b>'+sel.value+'</b> · 已掌握 '+u.m+'/'+u.t+' · 本次 '+sess.n+' 题，答对 '+sess.ok+' 题<br><br><b>最常错的字词</b><table>'+(top.length?top.map(function(k){return '<tr><td>'+k+'</td><td>错 '+bad[k]+' 次</td></tr>'}).join(''):'<tr><td>还没有错题</td></tr>')+'</table><br><button class="next" id="send">交给老师</button> <span id="sst" class="pop"></span>';
+  r.style.display='block';
+  document.getElementById('send').onclick=function(){if(!window.HORA){document.getElementById('sst').textContent='暂时连不上，请稍后再试';return}
+    window.HORA({name:sel.value,cls:'',done:u.m,pct:Math.round(u.m/u.t*100),fp:'',min:Math.round((Date.now()-t0)/60000),
+      summary:'谋攻字词刷题：掌握 '+u.m+'/'+u.t+'；本次 '+sess.n+' 题，对 '+sess.ok+'；常错：'+top.slice(0,6).join('、'),writing:''},document.getElementById('sst'))}};
+</script>
+<script src="../hora.js" data-subject="语文" data-lesson="谋攻字词刷题" data-course="必修二"></script>
+</body></html>
