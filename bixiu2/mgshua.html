@@ -42,10 +42,10 @@ select{font:inherit;font-size:17px;padding:6px 10px;border-radius:8px}
 #rep{display:none}.rep table{width:100%;border-collapse:collapse;font-size:15px}.rep td{border-bottom:1px solid var(--line);padding:6px 4px}
 @media(max-width:520px){.sent{font-size:23px}.opts.chars button{font-size:26px}}
 </style></head><body><div class="wrap">
-<header><div><a href="index.html#mg" style="color:#6E655A;text-decoration:none;font-size:14px">‹ 返回《谋攻》</a><h1>《谋攻》字词刷题</h1><div class="sub">每个字词都放回原句里练 · 先听句子，再作答 · 错的会再回来</div></div></header>
+<header><div><a href="index.html#mg" style="color:#6E655A;text-decoration:none;font-size:14px">‹ 返回《谋攻》</a><h1>《谋攻》字词刷题</h1><div class="sub">每个字词都放回原句里练 · 边看边听原句 · 答完再听一遍 · 错的会再回来</div></div></header>
 <div id="start" class="card start">
 <p>📌 <b>背景</b>：《谋攻》选自《孙子兵法》，作者孙武是春秋末年的军事家。这一篇讲的是：最高明的胜利，是不打仗就让对方屈服。文中很多字和今天的意思不一样，只有放回句子里，才能读懂。</p>
-<p>🎧 每道题都会先<b>朗读原句</b>。请戴好耳机，跟着默读一遍再作答。<br>✏️ 题型轮换：<b>看句释义</b>（红字是什么意思）· <b>听句填字</b>（听，补出空着的字）· <b>听句选句意</b>（先只听不看，再选翻译）。<br>🔁 答错的题几道之后会再出现；同一个字词连对三次才算“掌握”。</p>
+<p>🎧 每道题出现时会<b>朗读原句</b>，答完后<b>再读一遍</b>。请戴好耳机，眼睛看着句子、耳朵听着，嘴里跟着小声读。<br>✏️ 题型：<b>看句释义</b>（红字是什么意思，最多）· <b>选句意</b>（整句的意思）· 偶尔有<b>补字</b>（句里空一个字）。<br>🔁 答错的题几道之后会再出现；同一个字词连对三次才算“掌握”。</p>
 <p>你的名字：<select id="who"><option value="">请选择</option></select></p>
 <button class="next" id="go">开始刷题</button>
 </div>
@@ -79,7 +79,7 @@ function pick(){
   if(due>=0){var id=queue.splice(due,1)[0].id;return ITEMS.find(function(x){return x.id==id})}
   var P=pool();if(!P.length)return null;
   var recent=hist.slice(-6);var C=P.filter(function(p){return recent.indexOf(p.s+'|'+(p.w||''))<0});if(!C.length)C=P;
-  var W=C.map(function(p){var b=box(p.id),seen=ST[p.id]?1:0;return b>=3?0.25:(seen?(4-b)*2:3)});
+  var W=C.map(function(p){var b=box(p.id),seen=ST[p.id]?1:0;var w=b>=3?0.25:(seen?(4-b)*2:3);return MODE=='mix'&&p.t=='fill'?w*0.15:w});
   var sum=W.reduce(function(a,b){return a+b},0),r=Math.random()*sum;
   for(var i=0;i<C.length;i++){r-=W[i];if(r<=0)return C[i]}return C[C.length-1]}
 var au=new Audio();
@@ -87,21 +87,20 @@ function play(s,rate){au.pause();au.src=AUD[s];au.playbackRate=rate||1;au.play()
 function hl(s,w,blank){
   if(w.indexOf('……')>=0){var ps=w.split('……'),o=s;ps.forEach(function(p){if(p)o=o.replace(p,'\u0001'+p+'\u0002')});return o.replace(/\u0001/g,'<em>').replace(/\u0002/g,'</em>')}
   var i=s.indexOf(w);return s.slice(0,i)+(blank?'<span class="blank">？</span>':'<em>'+w+'</em>')+s.slice(i+w.length)}
-var KN={mean:'看句释义',fill:'听句填字',sent:'听句选句意'};
+var KN={mean:'看句释义',fill:'补字',sent:'选句意'};
 function render(){
   var it=pick();var qc=document.getElementById('qc');
   if(!it){qc.innerHTML='<div class="q">这一类题都已掌握 🎉 换一个模式继续练吧。</div>';return}
   cur=it;hist.push(it.s+'|'+(it.w||''));var opts,h='';
   h+='<div class="kind">'+KN[it.t]+(it.c?'<span class="tag">'+it.c+'</span>':'')+'</div>';
   if(it.t=='mean'){h+='<div class="sent">'+hl(it.s,it.w)+'</div><div class="q">句中红色的「'+it.w+'」是什么意思？</div>';opts=shuf([it.a].concat(it.d))}
-  else if(it.t=='fill'){h+='<div class="sent">'+hl(it.s,it.w,1)+'</div><div class="q">听句子，空着的是哪个字？</div>';
+  else if(it.t=='fill'){h+='<div class="sent">'+hl(it.s,it.w,1)+'</div><div class="q">空着的是哪个字？（听一听原句）</div>';
     var ds=shuf(CHARS.filter(function(c){return c!=it.w&&it.s.indexOf(c)<0})).slice(0,3);opts=shuf([it.w].concat(ds))}
-  else{h+='<div class="sent hide" id="st">'+it.s+'</div><div class="q">先只听，不看原文。这句话的意思是？（听完可点“看原文”）</div>';opts=shuf([it.a].concat(it.d))}
-  h+='<div><button class="spk" id="p1">🔊 再听一遍</button> <button class="spk slow" id="p2">🐢 慢一点</button>'+(it.t=='sent'?' <button class="spk slow" id="p3">👀 看原文</button>':'')+'</div>';
+  else{h+='<div class="sent" id="st">'+it.s+'</div><div class="q">这句话的意思是？</div>';opts=shuf([it.a].concat(it.d))}
+  h+='<div><button class="spk" id="p1">🔊 再听一遍</button> <button class="spk slow" id="p2">🐢 慢一点</button>'+'</div>';
   h+='<div class="opts'+(it.t=='fill'?' chars':'')+'" id="op">'+opts.map(function(o){return '<button>'+o+'</button>'}).join('')+'</div><div class="fb" id="fb"></div>';
   qc.innerHTML=h;document.getElementById('nx').disabled=true;
   document.getElementById('p1').onclick=function(){play(it.s,1)};document.getElementById('p2').onclick=function(){play(it.s,.75)};
-  if(it.t=='sent')document.getElementById('p3').onclick=function(){document.getElementById('st').classList.remove('hide')};
   var tried=0;
   [].forEach.call(document.querySelectorAll('#op button'),function(b){b.onclick=function(){
     var ans=it.t=='fill'?it.w:it.a,ok=b.textContent==ans;
@@ -115,7 +114,7 @@ function render(){
     fb.innerHTML=(tried?'答案在这里，记一记：':(['对了！','好耳朵！','没错！','漂亮！'][Math.random()*4|0]))+
       '<div class="full">'+(it.w?hl(it.s,it.w):it.s)+'</div>'+(it.w?'「<b>'+it.w+'</b>」：'+it.a:'<b>句意：</b>'+it.a)+
       (it.t=='fill'?'':'')+'<div class="pop" style="margin-top:6px">'+(tried?'这道题过几题会再出现。':'已连对 '+box(it.id)+'/3 次')+'</div>';
-    document.getElementById('nx').disabled=false;document.getElementById('nx').focus();upd()}});
+    document.getElementById('nx').disabled=false;document.getElementById('nx').focus();upd();setTimeout(function(){play(it.s,tried?.85:1)},350)}});
   if(document.getElementById('auto').checked)setTimeout(function(){play(it.s,1)},250)}
 function mark(it,ok){var r=ST[it.id]||{b:0,w:0,r:0};sess.n++;
   if(ok){r.b=Math.min(3,r.b+1);r.r++;sess.ok++;sess.streak++}else{r.b=0;r.w++;sess.streak=0;queue.push({id:it.id,wait:3+(Math.random()*2|0)})}
@@ -130,7 +129,7 @@ function upd(){
   document.getElementById('cnt').textContent=sess.n;document.getElementById('acc').textContent=sess.n?Math.round(sess.ok/sess.n*100)+'%':'–';
   document.getElementById('stk').textContent=sess.streak>=3?'🔥 连对 '+sess.streak:'';
   return {m:m,t:ks.length}}
-var TABS=[['mix','混合刷'],['mean','看句释义'],['fill','听句填字'],['sent','听句选句意'],['wrong','错题本']];
+var TABS=[['mix','混合刷'],['mean','看句释义'],['sent','选句意'],['fill','补字'],['wrong','错题本']];
 document.getElementById('tabs').innerHTML=TABS.map(function(t){return '<button data-m="'+t[0]+'"'+(t[0]==MODE?' class="on"':'')+'>'+t[1]+'</button>'}).join('');
 [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){MODE=b.dataset.m;[].forEach.call(document.querySelectorAll('#tabs button'),function(x){x.classList.toggle('on',x==b)});render()}});
 var sel=document.getElementById('who');NAMES.forEach(function(n){var o=document.createElement('option');o.textContent=n;sel.appendChild(o)});
